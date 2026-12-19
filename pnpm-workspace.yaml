@@ -1,0 +1,16 @@
+packages:
+  - "apps/*"
+  - "packages/*"
+allowBuilds:
+  '@nestjs/core': false
+  '@prisma/client': false
+  '@prisma/engines': false
+  builds: true
+  esbuild: false
+  prisma: false
+minimumReleaseAgeExclude:
+  - lucide-react-native@1.76.0
+  - lucide-react@1.76.0
+permissions:
+  builds:
+    skills: true

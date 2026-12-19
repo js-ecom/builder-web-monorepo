@@ -1,0 +1,80 @@
+generator client {
+  provider        = "prisma-client-js"
+  previewFeatures = ["postgresqlExtensions"]
+}
+
+datasource db {
+  provider   = "postgresql"
+  url        = env("DATABASE_URL")
+  extensions = [vector]
+}
+
+enum PlanTier {
+  FREE
+  PRO
+  ENTERPRISE
+}
+
+enum OrderStatus {
+  PENDING
+  APPROVED
+  COMPLETED
+  FAILED
+  CANCELLED
+}
+
+model Project {
+  id        String   @id @default(cuid())
+  name      String
+  slug      String   @unique
+  ownerId   String?
+  planTier  PlanTier @default(FREE)
+  astJson   Json     @default("[]")
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  products Product[]
+  orders   PiOrder[]
+
+  @@index([ownerId])
+}
+
+model Product {
+  id             String   @id @default(cuid())
+  projectId      String
+  title          String
+  description    String?
+  pricePi        Decimal  @db.Decimal(18, 7)
+  inventoryCount Int      @default(10)
+  imageUrl       String?
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+
+  project Project   @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  orders  PiOrder[]
+
+  @@index([projectId])
+}
+
+model PiOrder {
+  id              String      @id @default(cuid())
+  projectId       String
+  productId       String?
+  piPaymentId     String      @unique
+  txid            String?     @unique
+  amountPi        Decimal     @db.Decimal(18, 7)
+  discountPct     Int         @default(0)
+  couponCode      String?
+  pioneerUid      String?
+  pioneerUsername String?
+  status          OrderStatus @default(PENDING)
+  createdAt       DateTime    @default(now())
+  updatedAt       DateTime    @updatedAt
+  completedAt     DateTime?
+
+  project Project  @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  product Product? @relation(fields: [productId], references: [id], onDelete: SetNull)
+
+  @@index([projectId, createdAt])
+  @@index([pioneerUid])
+}

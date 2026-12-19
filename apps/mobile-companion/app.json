@@ -1,0 +1,18 @@
+{
+  "expo": {
+    "name": "PiNet Merchant Companion",
+    "slug": "pinet-merchant-companion",
+    "version": "0.1.0",
+    "scheme": "pinet-studio",
+    "orientation": "portrait",
+    "userInterfaceStyle": "dark",
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.pinet.merchantcompanion"
+    },
+    "android": {
+      "package": "com.pinet.merchantcompanion"
+    },
+    "plugins": ["expo-router", "expo-secure-store"]
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "pnpm: typecheck workspace",
+      "type": "shell",
+      "command": "pnpm -r --if-present typecheck",
+      "group": "test",
+      "problemMatcher": ["$tsc"]
+    },
+    {
+      "label": "pnpm: build packages & builder-web",
+      "type": "shell",
+      "command": "pnpm --filter @jsweb/templates-kit build && pnpm --filter @jsweb/ui-blocks build && pnpm --filter @jsweb/pi-sdk-extension build && pnpm --filter builder-web build",
+      "group": {
+        "kind": "build",
+        "isDefault": true
+      },
+      "problemMatcher": ["$tsc"]
+    },
+    {
+      "label": "pnpm: dev builder-web",
+      "type": "shell",
+      "command": "pnpm --filter builder-web dev",
+      "isBackground": true,
+      "problemMatcher": []
+    },
+    {
+      "label": "docker: compose up",
+      "type": "shell",
+      "command": "docker compose up --build -d",
+      "problemMatcher": []
+    }
+  ]
+}

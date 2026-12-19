@@ -1,0 +1,740 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PiNet AI Storefront — Pi SDK v2 Bundle</title>
+  <!-- Official Pi SDK v2 -->
+  <script src="https://sdk.minepi.com/pi-sdk.js"></script>
+  <style>
+    :root {
+      --bg: #020617;
+      --surface: #0f172a;
+      --surface-2: #1e293b;
+      --border: #334155;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --violet: #7c3aed;
+      --violet-hover: #6d28d9;
+      --purple: #9333ea;
+      --emerald: #34d399;
+      --amber: #fbbf24;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+
+    .container {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 24px 16px 64px;
+    }
+
+    header.topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--surface-2);
+      margin-bottom: 20px;
+    }
+
+    .brand {
+      font-size: 20px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    .brand span {
+      color: #a78bfa;
+    }
+
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    button, select, input {
+      font: inherit;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      padding: 8px 12px;
+      font-size: 13px;
+    }
+
+    button {
+      cursor: pointer;
+      font-weight: 600;
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+
+    button.primary {
+      background: var(--violet);
+      border-color: var(--violet);
+      color: #fff;
+    }
+
+    button.primary:hover {
+      background: var(--violet-hover);
+    }
+
+    button.secondary {
+      background: var(--purple);
+      border-color: var(--purple);
+      color: #fff;
+    }
+
+    button.ghost:hover {
+      border-color: #a78bfa;
+    }
+
+    .status-bar {
+      margin-bottom: 20px;
+      padding: 10px 14px;
+      border-radius: 10px;
+      border: 1px solid rgba(139, 92, 246, 0.4);
+      background: rgba(76, 29, 149, 0.25);
+      color: #ddd6fe;
+      font-size: 13px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .mono {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+
+    .hero {
+      border: 1px solid var(--surface-2);
+      background: linear-gradient(135deg, rgba(124, 58, 237, 0.18), rgba(15, 23, 42, 0.95));
+      border-radius: 20px;
+      padding: 32px 24px;
+      margin-bottom: 20px;
+    }
+
+    .hero h1 {
+      margin: 0 0 8px;
+      font-size: clamp(24px, 4vw, 36px);
+      line-height: 1.15;
+    }
+
+    .hero p {
+      margin: 0 0 20px;
+      color: var(--muted);
+      max-width: 640px;
+    }
+
+    .ad-banner {
+      border: 1px solid rgba(167, 139, 250, 0.35);
+      background: rgba(30, 41, 59, 0.7);
+      border-radius: 16px;
+      padding: 18px 20px;
+      margin-bottom: 24px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .ad-banner strong {
+      display: block;
+      font-size: 15px;
+    }
+
+    .ad-banner small {
+      color: var(--muted);
+    }
+
+    .section-title {
+      font-size: 18px;
+      font-weight: 700;
+      margin: 0 0 12px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 16px;
+      margin-bottom: 28px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--surface-2);
+      border-radius: 16px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .card h3 {
+      margin: 0 0 6px;
+      font-size: 16px;
+    }
+
+    .card p {
+      margin: 0;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .price-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .price {
+      font-size: 18px;
+      font-weight: 800;
+      color: #d8b4fe;
+    }
+
+    .faq-list {
+      display: grid;
+      gap: 10px;
+      margin-bottom: 28px;
+    }
+
+    details.faq-item {
+      background: var(--surface);
+      border: 1px solid var(--surface-2);
+      border-radius: 12px;
+      padding: 12px 16px;
+    }
+
+    details.faq-item summary {
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 14px;
+    }
+
+    details.faq-item p {
+      margin: 8px 0 0;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .ast-drawer {
+      background: var(--surface);
+      border: 1px solid var(--surface-2);
+      border-radius: 16px;
+      padding: 16px;
+      margin-top: 24px;
+    }
+
+    .ast-drawer textarea {
+      width: 100%;
+      min-height: 210px;
+      margin-top: 10px;
+      background: var(--bg);
+      color: var(--emerald);
+      border: 1px solid var(--surface-2);
+      border-radius: 10px;
+      padding: 12px;
+      font-size: 12px;
+    }
+
+    footer.site-footer {
+      margin-top: 32px;
+      padding-top: 16px;
+      border-top: 1px solid var(--surface-2);
+      text-align: center;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .badge-ok {
+      color: var(--emerald);
+      font-weight: 600;
+    }
+
+    .badge-warn {
+      color: var(--amber);
+      font-weight: 600;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="topbar">
+      <div class="brand">PiNet <span>AI Storefront</span></div>
+
+      <div class="controls">
+        <select id="templateSelect" aria-label="Storefront Template">
+          <option value="genesis">Genesis Drop Kit</option>
+          <option value="rewards">Rewarded Ad Store Kit</option>
+        </select>
+
+        <label style="display:flex;align-items:center;gap:6px;font-size:12px;color:var(--muted);">
+          <input type="checkbox" id="sandboxToggle" checked />
+          Sandbox
+        </label>
+
+        <input
+          id="apiUrlInput"
+          class="mono"
+          type="text"
+          value="http://localhost:4000/api"
+          placeholder="Optional API URL"
+          style="width:190px;"
+        />
+
+        <button id="authBtn" class="primary" type="button">Sign In with Pi</button>
+      </div>
+    </header>
+
+    <div class="status-bar" id="statusBar">
+      <span id="statusText">Ready. Initializing Pi SDK v2...</span>
+      <span class="mono" id="sessionMeta">Pioneer: guest | Discount: 0%</span>
+    </div>
+
+    <main id="storefrontRoot"></main>
+
+    <section class="ast-drawer">
+      <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;">
+        <div>
+          <strong style="font-size:13px;text-transform:uppercase;letter-spacing:0.05em;color:#a78bfa;">
+            Storefront AST Source (JSON)
+          </strong>
+          <div style="font-size:12px;color:var(--muted);">
+            Edit blocks directly and click Apply AST to re-render the storefront.
+          </div>
+        </div>
+        <div style="display:flex;gap:8px;">
+          <button id="applyAstBtn" class="secondary" type="button">Apply AST</button>
+          <button id="copyHtmlBtn" class="ghost" type="button">Copy HTML Bundle</button>
+        </div>
+      </div>
+      <textarea id="astEditor" class="mono" spellcheck="false"></textarea>
+    </section>
+
+    <footer class="site-footer" id="footerNote">
+      Powered by Pi Network SDK v2 • PiNet Multi-Tenant Storefront
+    </footer>
+  </div>
+
+  <script>
+    const TEMPLATES = {
+      genesis: [
+        {
+          id: "hero_1",
+          type: "hero",
+          props: {
+            headline: "Launch Your Pi Network Storefront in Seconds",
+            subheadline: "Instant Pi SDK v2 checkout, rewarded Pi Ad coupons, and AST-driven blocks.",
+            ctaLabel: "Browse Pi Drops"
+          }
+        },
+        {
+          id: "ad_1",
+          type: "pi_ad_banner",
+          props: {
+            slotType: "rewarded",
+            discountPct: 10,
+            headline: "Watch a Pi Ad to unlock 10% off your checkout",
+            ctaLabel: "Claim 10% Pi Coupon"
+          }
+        },
+        {
+          id: "grid_1",
+          type: "product_grid",
+          props: {
+            heading: "Featured Pi Products",
+            products: [
+              {
+                id: "sku-genesis-pass",
+                title: "Pioneer Genesis Pass",
+                description: "Digital membership pass settled natively on Pi Network.",
+                pricePi: 5
+              },
+              {
+                id: "sku-creator-pack",
+                title: "PiNet Creator UI Pack",
+                description: "Customizable storefront blocks and merchant export bundle.",
+                pricePi: 12
+              },
+              {
+                id: "sku-node-tee",
+                title: "Pi Node Limited Edition",
+                description: "Collector drop with instant two-phase payment confirmation.",
+                pricePi: 25
+              }
+            ]
+          }
+        },
+        {
+          id: "faq_1",
+          type: "faq",
+          props: {
+            heading: "Frequently Asked Questions",
+            items: [
+              {
+                q: "How do Pi payments work on this storefront?",
+                a: "Payments use Pi SDK v2 two-phase flow (server approval followed by server completion)."
+              },
+              {
+                q: "How are Pi Ad reward coupons applied?",
+                a: "Completing a rewarded Pi Ad unlocks a discount percentage applied directly to item pricing before checkout."
+              }
+            ]
+          }
+        }
+      ],
+      rewards: [
+        {
+          id: "hero_2",
+          type: "hero",
+          props: {
+            headline: "Earn Pi Ad Discounts & Shop Instantly",
+            subheadline: "Watch a rewarded ad or check out directly with your Pioneer wallet.",
+            ctaLabel: "Unlock Reward"
+          }
+        },
+        {
+          id: "ad_2",
+          type: "pi_ad_banner",
+          props: {
+            slotType: "rewarded",
+            discountPct: 15,
+            headline: "Rewarded Pi Ad: Unlock 15% off today's order",
+            ctaLabel: "Claim 15% Off"
+          }
+        },
+        {
+          id: "grid_2",
+          type: "product_grid",
+          props: {
+            heading: "Reward-Eligible Items",
+            products: [
+              {
+                id: "sku-pro-kit",
+                title: "Merchant Pro Starter Kit",
+                description: "Everything needed for a PiNet storefront launch.",
+                pricePi: 10
+              },
+              {
+                id: "sku-vip-badge",
+                title: "Pioneer VIP Supporter Badge",
+                description: "Instant digital collectible for active Pioneers.",
+                pricePi: 3.5
+              }
+            ]
+          }
+        }
+      ]
+    };
+
+    const state = {
+      blocks: structuredClone(TEMPLATES.genesis),
+      pioneer: null,
+      discountPct: 0,
+      couponCode: null,
+      sandbox: true
+    };
+
+    const storefrontRoot = document.getElementById("storefrontRoot");
+    const astEditor = document.getElementById("astEditor");
+    const statusText = document.getElementById("statusText");
+    const sessionMeta = document.getElementById("sessionMeta");
+    const templateSelect = document.getElementById("templateSelect");
+    const sandboxToggle = document.getElementById("sandboxToggle");
+    const apiUrlInput = document.getElementById("apiUrlInput");
+    const authBtn = document.getElementById("authBtn");
+    const applyAstBtn = document.getElementById("applyAstBtn");
+    const copyHtmlBtn = document.getElementById("copyHtmlBtn");
+
+    function setStatus(msg) {
+      statusText.textContent = msg;
+    }
+
+    function updateMeta() {
+      const who = state.pioneer ? `@${state.pioneer.username}` : "guest";
+      const disc = state.discountPct > 0 ? `${state.discountPct}% (${state.couponCode || "ACTIVE"})` : "0%";
+      sessionMeta.textContent = `Pioneer: ${who} | Discount: ${disc}`;
+    }
+
+    function initPiSdk() {
+      state.sandbox = sandboxToggle.checked;
+      if (window.Pi && typeof window.Pi.init === "function") {
+        window.Pi.init({ version: "2.0", sandbox: state.sandbox });
+        setStatus(`Pi SDK v2 initialized (sandbox=${state.sandbox}).`);
+      } else {
+        setStatus("Running outside Pi Browser (window.Pi not detected); demo/gateway fallback active.");
+      }
+    }
+
+    async function authenticatePioneer() {
+      initPiSdk();
+      if (!window.Pi || typeof window.Pi.authenticate !== "function") {
+        state.pioneer = { uid: "demo-pioneer-uid", username: "pioneer_demo" };
+        authBtn.textContent = `@${state.pioneer.username}`;
+        updateMeta();
+        setStatus("Simulated Pioneer session (@pioneer_demo) outside Pi Browser.");
+        return;
+      }
+
+      try {
+        const auth = await window.Pi.authenticate(["username", "payments"], (incompletePayment) => {
+          setStatus(`Found incomplete payment ${incompletePayment?.identifier || ""}.`);
+        });
+        state.pioneer = auth?.user || { uid: "unknown", username: "pioneer" };
+        authBtn.textContent = `@${state.pioneer.username}`;
+        updateMeta();
+        setStatus(`Authenticated as @${state.pioneer.username}.`);
+      } catch (err) {
+        setStatus(`Pi authentication error: ${err?.message || err}`);
+      }
+    }
+
+    async function claimAdReward(discountPct) {
+      const pct = Math.min(50, Math.max(1, Number(discountPct) || 10));
+      if (window.Pi && window.Pi.Ads && typeof window.Pi.Ads.showAd === "function") {
+        try {
+          const adRes = await window.Pi.Ads.showAd("rewarded");
+          if (adRes && adRes.rewarded === false) {
+            setStatus("Rewarded Pi Ad was closed before completion.");
+            return;
+          }
+        } catch (err) {
+          setStatus(`Pi Ad fallback triggered: ${err?.message || err}`);
+        }
+      }
+
+      state.discountPct = pct;
+      state.couponCode = `PIAD-${pct}-${Math.random().toString(36).slice(2, 6).toUpperCase()}`;
+      updateMeta();
+      renderStorefront();
+      setStatus(`Unlocked ${pct}% Pi Ad discount coupon: ${state.couponCode}`);
+    }
+
+    function computeFinalPi(pricePi) {
+      const base = Number(pricePi) || 0;
+      if (!state.discountPct) return Number(base.toFixed(4));
+      return Number((base * (1 - state.discountPct / 100)).toFixed(4));
+    }
+
+    async function startPiCheckout(product) {
+      const finalAmount = computeFinalPi(product.pricePi);
+      const apiBase = apiUrlInput.value.trim().replace(/\/+$/, "");
+
+      if (!window.Pi || typeof window.Pi.createPayment !== "function") {
+        setStatus(
+          `Simulated checkout for "${product.title}" at π ${finalAmount} (open inside Pi Browser for live Pi.createPayment).`
+        );
+        return;
+      }
+
+      setStatus(`Starting Pi payment for "${product.title}" (π ${finalAmount})...`);
+
+      window.Pi.createPayment(
+        {
+          amount: finalAmount,
+          memo: `${product.title} (${product.id})`,
+          metadata: {
+            productId: product.id,
+            couponCode: state.couponCode,
+            pioneerUid: state.pioneer?.uid || null
+          }
+        },
+        {
+          onReadyForServerApproval: async (paymentId) => {
+            setStatus(`Approving payment ${paymentId}...`);
+            if (apiBase) {
+              await fetch(`${apiBase}/pi/approve`, {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({
+                  paymentId,
+                  couponCode: state.couponCode
+                })
+              }).catch(() => null);
+            }
+          },
+          onReadyForServerCompletion: async (paymentId, txid) => {
+            setStatus(`Completing payment ${paymentId} (txid: ${txid})...`);
+            if (apiBase) {
+              await fetch(`${apiBase}/pi/complete`, {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ paymentId, txid })
+              }).catch(() => null);
+            }
+            state.discountPct = 0;
+            state.couponCode = null;
+            updateMeta();
+            renderStorefront();
+            setStatus(`Payment completed! txid: ${txid}`);
+          },
+          onCancel: (paymentId) => {
+            setStatus(`Payment ${paymentId} cancelled.`);
+          },
+          onError: (err) => {
+            setStatus(`Payment error: ${err?.message || err}`);
+          }
+        }
+      );
+    }
+
+    function escapeHtml(value) {
+      return String(value ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function renderStorefront() {
+      storefrontRoot.innerHTML = "";
+
+      for (const block of state.blocks) {
+        if (!block || !block.type) continue;
+
+        if (block.type === "hero") {
+          const el = document.createElement("section");
+          el.className = "hero";
+          el.innerHTML = `
+            <h1>${escapeHtml(block.props?.headline || "PiNet Storefront")}</h1>
+            <p>${escapeHtml(block.props?.subheadline || "")}</p>
+            <button class="primary" type="button" id="heroCtaBtn">${escapeHtml(block.props?.ctaLabel || "Explore")}</button>
+          `;
+          storefrontRoot.appendChild(el);
+          const cta = el.querySelector("#heroCtaBtn");
+          cta?.addEventListener("click", () => {
+            const grid = storefrontRoot.querySelector(".grid");
+            grid?.scrollIntoView({ behavior: "smooth" });
+          });
+        }
+
+        if (block.type === "pi_ad_banner") {
+          const pct = Number(block.props?.discountPct) || 10;
+          const el = document.createElement("section");
+          el.className = "ad-banner";
+          el.innerHTML = `
+            <div>
+              <strong>${escapeHtml(block.props?.headline || `Watch a Pi Ad for ${pct}% off`)}</strong>
+              <small>Rewarded Pi Ad coupon • Active discount: ${state.discountPct}%</small>
+            </div>
+            <button class="secondary" type="button">${escapeHtml(block.props?.ctaLabel || `Claim ${pct}% Off`)}</button>
+          `;
+          el.querySelector("button")?.addEventListener("click", () => claimAdReward(pct));
+          storefrontRoot.appendChild(el);
+        }
+
+        if (block.type === "product_grid") {
+          const wrap = document.createElement("section");
+          const heading = document.createElement("h2");
+          heading.className = "section-title";
+          heading.textContent = block.props?.heading || "Products";
+          wrap.appendChild(heading);
+
+          const grid = document.createElement("div");
+          grid.className = "grid";
+
+          const products = Array.isArray(block.props?.products) ? block.props.products : [];
+          for (const prod of products) {
+            const finalPi = computeFinalPi(prod.pricePi);
+            const card = document.createElement("article");
+            card.className = "card";
+            card.innerHTML = `
+              <div>
+                <h3>${escapeHtml(prod.title || "Pi Item")}</h3>
+                <p>${escapeHtml(prod.description || "")}</p>
+              </div>
+              <div class="price-row">
+                <span class="price mono">π ${finalPi}</span>
+                <button class="primary" type="button">Pay with Pi</button>
+              </div>
+            `;
+            card.querySelector("button")?.addEventListener("click", () => startPiCheckout(prod));
+            grid.appendChild(card);
+          }
+
+          wrap.appendChild(grid);
+          storefrontRoot.appendChild(wrap);
+        }
+
+        if (block.type === "faq") {
+          const wrap = document.createElement("section");
+          const heading = document.createElement("h2");
+          heading.className = "section-title";
+          heading.textContent = block.props?.heading || "FAQ";
+          wrap.appendChild(heading);
+
+          const list = document.createElement("div");
+          list.className = "faq-list";
+          const items = Array.isArray(block.props?.items) ? block.props.items : [];
+          for (const item of items) {
+            const det = document.createElement("details");
+            det.className = "faq-item";
+            det.innerHTML = `
+              <summary>${escapeHtml(item.q || "")}</summary>
+              <p>${escapeHtml(item.a || "")}</p>
+            `;
+            list.appendChild(det);
+          }
+          wrap.appendChild(list);
+          storefrontRoot.appendChild(wrap);
+        }
+      }
+
+      astEditor.value = JSON.stringify(state.blocks, null, 2);
+      updateMeta();
+    }
+
+    templateSelect.addEventListener("change", () => {
+      const chosen = TEMPLATES[templateSelect.value] || TEMPLATES.genesis;
+      state.blocks = structuredClone(chosen);
+      renderStorefront();
+      setStatus(`Loaded template: ${templateSelect.options[templateSelect.selectedIndex].text}`);
+    });
+
+    sandboxToggle.addEventListener("change", initPiSdk);
+    authBtn.addEventListener("click", authenticatePioneer);
+
+    applyAstBtn.addEventListener("click", () => {
+      try {
+        const parsed = JSON.parse(astEditor.value);
+        if (!Array.isArray(parsed)) {
+          throw new Error("AST root must be an array of block objects.");
+        }
+        state.blocks = parsed;
+        renderStorefront();
+        setStatus(`Applied ${parsed.length} AST blocks.`);
+      } catch (err) {
+        setStatus(`Invalid AST JSON: ${err?.message || err}`);
+      }
+    });
+
+    copyHtmlBtn.addEventListener("click", () => {
+      const fullHtml = "<!DOCTYPE html>\n" + document.documentElement.outerHTML;
+      navigator.clipboard?.writeText(fullHtml);
+      setStatus("Copied full standalone HTML bundle to clipboard.");
+    });
+
+    initPiSdk();
+    renderStorefront();
+  </script>
+</body>
+</html>

@@ -15,6 +15,7 @@
     "@dnd-kit/utilities": "^3.2.2",
     "@jsweb/database": "workspace:*",
     "@jsweb/pi-sdk-extension": "workspace:*",
+    "@jsweb/templates-kit": "workspace:*",
     "@jsweb/ui-blocks": "workspace:*",
     "@simplewebauthn/browser": "^14.0.0",
     "lucide-react": "1.76.0",

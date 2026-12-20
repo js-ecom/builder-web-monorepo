@@ -245,6 +245,9 @@ importers:
       '@jsweb/pi-sdk-extension':
         specifier: workspace:*
         version: link:../../packages/pi-sdk-extension
+      '@jsweb/templates-kit':
+        specifier: workspace:*
+        version: link:../../packages/templates-kit
       '@jsweb/ui-blocks':
         specifier: workspace:*
         version: link:../../packages/ui-blocks

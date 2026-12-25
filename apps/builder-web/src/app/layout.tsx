@@ -17,16 +17,13 @@ export default function RootLayout({
 }) {
   return (
     <html lang="en" className="dark">
-      <head>
+      <body className="bg-slate-950 text-slate-50 antialiased min-h-screen">
         <Script
           src="https://sdk.minepi.com/pi-sdk.js"
           strategy="beforeInteractive"
         />
-      </head>
-      <body className="bg-slate-950 text-slate-50 antialiased min-h-screen">
         {children}
       </body>
     </html>
   );
 }
-
